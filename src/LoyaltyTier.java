@@ -1,4 +1,4 @@
-package PACKAGE_NAME;
-
 public enum LoyaltyTier {
+
+    REGULAR, SILVER, GOLD, PLATINUM;
 }
