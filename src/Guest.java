@@ -29,9 +29,9 @@ public class Guest {
         this.guestName = guestName;
         this.email = email;
         this.phone = phone;
-        this.tier = LoyaltyTier.REGULAR;
-        this.totalSpent = 0.0;
-        this.bookingHistory = new ArrayList<>();
+        tier = LoyaltyTier.REGULAR;
+        totalSpent = 0.0;
+        bookingHistory = new ArrayList<>();
     }
 
     public int getGuestId(){

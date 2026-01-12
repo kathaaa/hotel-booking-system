@@ -3,7 +3,7 @@ import java.time.temporal.ChronoUnit;
 
 public class Reservation {
     private int reservationId;
-    private String guest;
+    private Guest guest;
     private Room room;
     private LocalDate checkInDate;
     private LocalDate checkOutDate;
@@ -11,12 +11,12 @@ public class Reservation {
     private double totalPrice;
     private ReservationStatus status;
 
-    Reservation(int reservationId, String guest, Room room,
+    Reservation(int reservationId, Guest guest, Room room,
                 LocalDate checkInDate, LocalDate checkOutDate, int numberOfGuests){
         if(reservationId <= 0){
             throw new IllegalArgumentException("Reservation Id cannot be 0 or less");
         }
-        if(guest == null || guest.isBlank()){
+        if(guest == null){
             throw new IllegalArgumentException("Guest cannot be null");
         }
         if(room == null){
@@ -37,8 +37,8 @@ public class Reservation {
         this.checkInDate = checkInDate;
         this.checkOutDate = checkOutDate;
         this.numberOfGuests = numberOfGuests;
-        this.totalPrice = totalPrice;
-        this.status = ReservationStatus.PENDING;
+        totalPrice = totalPrice;
+        status = ReservationStatus.PENDING;
 
     }
 
@@ -46,7 +46,7 @@ public class Reservation {
         return this.reservationId;
     }
 
-    public String getGuest(){
+    public Guest getGuest(){
         return this.guest;
     }
 
@@ -86,7 +86,11 @@ public class Reservation {
         return "Reservation ID: " + reservationId +
                 "\nGuest: " + guest +
                 "\nNumber of guests: " + numberOfGuests +
-                "\nRoom: " + room + "\n";
+                "\nRoom: " + room +
+                "\nCheck-in date: " + checkInDate +
+                "\nCheck-out date: " + checkOutDate +
+                "\nTotal price for stay: " + totalPrice +
+                "\nReservation status: " + status;
     }
 
 

@@ -39,8 +39,8 @@ public class Room {
         this.type = type;
         this.pricePerNight = pricePerNight;
         this.amenities = new ArrayList<>();
-        this.status = RoomStatus.AVAILABLE;
-        this.maxOccupancy = 6;
+        status = RoomStatus.AVAILABLE;
+        maxOccupancy = 6;
     }
 
     public int getRoomNumber(){
