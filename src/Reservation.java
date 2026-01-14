@@ -2,7 +2,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 public class Reservation {
-    private int reservationId;
+    private final int reservationId;
     private Guest guest;
     private Room room;
     private LocalDate checkInDate;
@@ -66,9 +66,16 @@ public class Reservation {
         return this.numberOfGuests;
     }
 
+    public void setCheckInDate(LocalDate newCheckInDate){
+        if(newCheckInDate == null){
+            throw new IllegalArgumentException("Check-in date cannot be empty");
+        }
+        this.checkInDate = newCheckInDate;
+    }
+
     public void setCheckOutDate(LocalDate newCheckOutDate){ //in case the guest wants to check out earlier or later
         if(newCheckOutDate == null){
-            throw new IllegalArgumentException("Check out date cannot be empty");
+            throw new IllegalArgumentException("Check-out date cannot be empty");
         }
         this.checkOutDate = newCheckOutDate;
     }
