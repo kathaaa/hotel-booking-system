@@ -7,11 +7,13 @@ public class RoomManager {
     private List<Room> rooms;
 
     RoomManager(List<Room> rooms){
-        this.rooms = new ArrayList<>();
+        this.rooms = new ArrayList<>(rooms);
     }
 
     public void addRoom(Room r){
-        if(r == null) return;
+        if(r == null){
+            throw new IllegalArgumentException("Room cannot be null");
+        }
         rooms.add(r);
     }
 
@@ -21,31 +23,12 @@ public class RoomManager {
         return rooms.removeIf(r -> r.getRoomNumber() == number);
     }
 
-    public void checkIn(RoomStatus status) {
-        if (status != RoomStatus.AVAILABLE) {
-            throw new IllegalArgumentException("Room is not available");
-        }
-        status = RoomStatus.OCCUPIED;
-    }
-
-    public void checkOut(RoomStatus status){
-        if (status != RoomStatus.OCCUPIED){
-            throw new IllegalArgumentException("Room is not occupied");
-        }
-        status = RoomStatus.AVAILABLE;
-
-    }
 
     public Optional<Room> findRoom(String roomNumber){
         int number = parseRoomNumber(roomNumber);
 
-        for(Room r : rooms){
-            if(r.getRoomNumber() == number){
-                return Optional.of(r);
-            }
+        return rooms.stream().filter(r -> r.getRoomNumber() == number).findFirst();
 
-        }
-        return Optional.empty();
     }
 
     public List<Room> getAllRooms(){
@@ -57,12 +40,12 @@ public class RoomManager {
                 == type).collect(Collectors.toList());
     }
 
-    public List<Room> getRoomByFloor(int floor){
+    public List<Room> getRoomsByFloor(int floor){
         return rooms.stream().filter(r -> r.getFloor()
                 == floor).collect(Collectors.toList());
     }
 
-    private int parseRoomNumber(String roomNumber){ //a helper method to parse room number
+    public int parseRoomNumber(String roomNumber){ //a helper method to parse room number
         int number;
         try{
             number = Integer.parseInt(roomNumber);
@@ -74,13 +57,7 @@ public class RoomManager {
     }
 
     public void updateRoomStatus(String roomNumber, RoomStatus newStatus){
-        if(newStatus == null){
-            throw new IllegalArgumentException("Room status cannot be null");
-        }
-        int number = parseRoomNumber(roomNumber);
-
-        Room room = rooms.stream().filter(r -> r.getRoomNumber()
-                == number).findFirst().orElseThrow(()-> new IllegalArgumentException("Room not found"));
+        findRoom(roomNumber).ifPresent(room -> room.setStatus(newStatus));
 
     }
 

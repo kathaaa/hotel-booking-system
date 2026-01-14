@@ -11,7 +11,7 @@ public class Room {
     private int maxOccupancy;
 
 
-    Room(int roomNumber, int floor, RoomType type, double pricePerNight, List<String> amenities){
+    Room(int roomNumber, int floor, RoomType type, double pricePerNight, List<String> amenities, RoomStatus status){
 
         if(roomNumber <= 0){
             throw new IllegalArgumentException("Room number cannot be less than 0");
@@ -39,7 +39,7 @@ public class Room {
         this.type = type;
         this.pricePerNight = pricePerNight;
         this.amenities = new ArrayList<>();
-        status = RoomStatus.AVAILABLE;
+        this.status = status;
         maxOccupancy = 6;
     }
 
@@ -69,6 +69,10 @@ public class Room {
 
     public int getMaxOccupancy(){
         return this.maxOccupancy;
+    }
+
+    public RoomStatus setStatus(RoomStatus newStatus){
+        return this.status = newStatus;
     }
 
     //public void setPricePerNight(double newPricePerNight){
