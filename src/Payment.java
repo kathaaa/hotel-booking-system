@@ -32,18 +32,50 @@ public class Payment {
         this.amount = amount;
         this.method = method;
         this.paymentDate = paymentDate;
+        this.status = PaymentStatus.PENDING;
     }
 
     //Getters
-    
+    public int getPaymentId(){
+        return this.paymentId;
+    }
 
+    public int getReservationId(){
+        return this.reservationId;
+    }
 
+    public double getAmount(){
+        return this.amount;
+    }
+
+    public PaymentMethod getMethod(){
+        return this.method;
+    }
+
+    public LocalDate getPaymentDate(){
+        return this.paymentDate;
+    }
+
+    public PaymentStatus getStatus() {
+        return status;
+    }
 
     //Setters if any
+    public void setPaymentDate(LocalDate newPaymentDate){
+        if (newPaymentDate == null) {
+            throw new IllegalArgumentException("Payment date cannot be empty");
+        }
+        this.paymentDate = newPaymentDate;
+    }
 
 
     @Override
     public String toString(){
-        return "";
+        return "Payment id: " + paymentId +
+                "\n Reservation id: " + reservationId +
+                "\nAmount: " + amount +
+                "\nPayment method: " + method +
+                "\nPayment date: " + paymentDate +
+                "\nPayment status: " + status;
     }
 }

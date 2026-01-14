@@ -47,6 +47,10 @@ public class Room {
         return this.roomNumber;
     }
 
+    public RoomStatus getStatus(){
+        return this.status;
+    }
+
     public int getFloor(){
         return this.floor;
     }

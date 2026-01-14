@@ -20,7 +20,7 @@ public enum RoomType {
         this.maxOccupancy = maxOccupancy;
     }
 
-    public double getBasePRice(){
+    public double getBasePrice(){
         return this.basePrice;
     }
 
