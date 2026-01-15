@@ -46,8 +46,16 @@ public class Guest {
         return this.email;
     }
 
+    public LoyaltyTier getTier(){
+        return this.tier;
+    }
+
     public int getPhone(){
         return this.phone;
+    }
+
+    public double getTotalSpent(){
+        return this.totalSpent;
     }
 
     public void setGuestName(String newGuestName){
@@ -70,6 +78,32 @@ public class Guest {
         }
         this.phone = newPhone;
     }
+
+    public void setTier(LoyaltyTier newTier){
+        if(newTier == null){
+            throw new IllegalArgumentException("Loyalty tier cannot be null");
+        }
+        this.tier = newTier;
+    }
+
+    public void addSpending (double amount){
+        this.totalSpent += amount;
+    }
+
+    public void updateInfo(Guest updatedInfo){
+        if(updatedInfo.guestName != null){
+            this.guestName = updatedInfo.guestName;
+        }
+        if(updatedInfo.email != null){
+            this.email = updatedInfo.email;
+        }
+        if(updatedInfo.phone != 0){
+            this.phone = updatedInfo.phone;
+        }
+
+    }
+
+
 
     //totalSpent, loyalty tier updates and booking History should be in Guest manager class
     //all those other methods

@@ -25,7 +25,7 @@ public class GuestManager {
 
     public Optional<Guest> findGuest(int guestId){
         return guests.stream().filter(g -> g.getGuestId()
-                == guestId).findFirst();
+                == guestId).findFirst(); //find first meaning, the first guest that matches the filters
     }
 
     public Optional<Guest> findGuestByEmail(String email){
@@ -34,7 +34,21 @@ public class GuestManager {
         return guests.stream().filter(g -> g.getEmail().equals(email)).findFirst();
     }
 
-    
+    public List<Guest> getAllGuests(){
+        return new ArrayList<>(guests); //returns a copy
+    }
+
+    public void updateGuestInfo(int guestId, Guest updatedInfo){
+        findGuest(guestId).ifPresent(g -> g.updateInfo(updatedInfo));
+    }
+
+    public void updateLoyaltyTier(LoyaltyTier newTier, int guestId){
+        findGuest(guestId).ifPresent(g -> g.setTier(newTier));
+    }
+
+    public void addTotalSpent(int guestId, double amount){
+        findGuest(guestId).ifPresent(g -> g.addSpending(amount));
+    }
 
 
 }
