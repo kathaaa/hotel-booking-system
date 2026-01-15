@@ -40,6 +40,9 @@ public class RoomManager {
                 == type).collect(Collectors.toList());
     }
 
+    //these two methods, above and below are kind of the same principle, we filter it
+    //and then compare the room floor to its floor and add to the rooms list
+
     public List<Room> getRoomsByFloor(int floor){
         return rooms.stream().filter(r -> r.getFloor()
                 == floor).collect(Collectors.toList());
@@ -58,12 +61,14 @@ public class RoomManager {
 
     public void updateRoomStatus(String roomNumber, RoomStatus newStatus){
         findRoom(roomNumber).ifPresent(room -> room.setStatus(newStatus));
-
+        //using optionals, calling the findRoom method to find a room and checks if its present
+        //before we get the room and update its status, we only get it if we are 100% sure the room value is present
     }
 
     public List<Room> getAvailableRooms(){
         return rooms.stream().filter(r -> r.getStatus()
                 == RoomStatus.AVAILABLE).collect(Collectors.toList());
+        //we get all available rooms in the list of rooms and compare to its status enum AVAILABLE
     }
 
 
