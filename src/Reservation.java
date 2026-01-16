@@ -66,6 +66,14 @@ public class Reservation {
         return this.numberOfGuests;
     }
 
+    public ReservationStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ReservationStatus newStatus){
+        this.status = newStatus;
+    }
+
     public void setCheckInDate(LocalDate newCheckInDate){
         if(newCheckInDate == null){
             throw new IllegalArgumentException("Check-in date cannot be empty");

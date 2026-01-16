@@ -6,22 +6,19 @@ import java.util.stream.Collectors;
 public class GuestManager {
 
     private List<Guest> guests;
+    private int nextGuestId = 1;
 
     GuestManager(List<Guest> guests){
         this.guests = new ArrayList<>();
 
     }
 
-    public Guest registerGuest(int guestId, String name, String email, int phone){
-        return new Guest(guestId,name, email, phone);
+    public Guest registerGuest(String name, String email, int phone){
+        Guest guest = new Guest(nextGuestId++,name, email, phone);
+        guests.add(guest);
+        return guest;
     }
 
-    public void addGuest (Guest g){
-        if(g == null){
-            throw new IllegalArgumentException("Guest cannot be null");
-        }
-        guests.add(g);
-    }
 
     public Optional<Guest> findGuest(int guestId){
         return guests.stream().filter(g -> g.getGuestId()

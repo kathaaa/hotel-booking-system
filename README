@@ -1,0 +1,8 @@
+
+Hotel Management System
+
+Features:
+
+
+Each entity has their own manager that comes together
+as a whole workflow in the Hotel Engine class
