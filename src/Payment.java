@@ -11,7 +11,7 @@ public class Payment {
 
 
     Payment(int paymentId, int reservationId, double amount,
-            PaymentMethod method, LocalDate paymentDate){
+            PaymentMethod method, LocalDate paymentDate, PaymentStatus status){
         if(paymentId <= 0){
             throw new IllegalArgumentException("Payment id cannot be 0 or less");
         }
@@ -58,6 +58,11 @@ public class Payment {
 
     public PaymentStatus getStatus() {
         return status;
+    }
+
+
+    public void setPaymentStatus(PaymentStatus newStatus){
+        this.status = newStatus;
     }
 
     //Setters if any
