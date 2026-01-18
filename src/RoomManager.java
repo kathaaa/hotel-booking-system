@@ -17,17 +17,17 @@ public class RoomManager {
         rooms.add(r);
     }
 
-    public boolean removeRoom(String roomNumber){
-        int number = parseRoomNumber(roomNumber);
+    public boolean removeRoom(int roomNumber){
+        //int number = parseRoomNumber(roomNumber);
 
-        return rooms.removeIf(r -> r.getRoomNumber() == number);
+        return rooms.removeIf(r -> r.getRoomNumber() == roomNumber);
     }
 
 
-    public Optional<Room> findRoom(String roomNumber){
-        int number = parseRoomNumber(roomNumber);
+    public Optional<Room> findRoom(int roomNumber){
+        //int number = parseRoomNumber(roomNumber);
 
-        return rooms.stream().filter(r -> r.getRoomNumber() == number).findFirst();
+        return rooms.stream().filter(r -> r.getRoomNumber() == roomNumber).findFirst();
 
     }
 
@@ -59,7 +59,8 @@ public class RoomManager {
         return number;
     }
 
-    public void updateRoomStatus(String roomNumber, RoomStatus newStatus){
+    public void updateRoomStatus(int roomNumber, RoomStatus newStatus){
+        //int number = parseRoomNumber(roomNumber);
         findRoom(roomNumber).ifPresent(room -> room.setStatus(newStatus));
         //using optionals, calling the findRoom method to find a room and checks if its present
         //before we get the room and update its status, we only get it if we are 100% sure the room value is present
@@ -70,6 +71,8 @@ public class RoomManager {
                 == RoomStatus.AVAILABLE).collect(Collectors.toList());
         //we get all available rooms in the list of rooms and compare to its status enum AVAILABLE
     }
+
+
 
 
 
