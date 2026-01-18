@@ -11,8 +11,9 @@ public class Main {
         //ReservationManager, GuestManager, PaymentManager
 
         //Enums:
-        //RoomType, RoomStatus, ReservationStatus, LoyaltyTier, PaymentMethod
-        //, PaymentStatus
+        /*RoomType, RoomStatus, ReservationStatus, LoyaltyTier, PaymentMethod
+        PaymentStatus
+         */
 
 
 
