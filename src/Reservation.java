@@ -50,7 +50,7 @@ public class Reservation {
         return this.guest;
     }
 
-    public Room getroom(){
+    public Room getRoom(){
         return this.room;
     }
 

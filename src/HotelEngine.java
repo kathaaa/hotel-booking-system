@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class HotelEngine {
@@ -47,6 +48,39 @@ public class HotelEngine {
         return reservation;
     }
 
-    
+    public boolean checkIn(int reservationId){
+
+        Optional<Reservation> optRes = reservationManager.findReservation(reservationId);
+
+        //we validate first
+        if(optRes.isEmpty()){
+            return false;
+        }
+
+        Reservation reservation = optRes.get();
+
+        reservationManager.updateReservationStatus(reservationId, ReservationStatus.CHECKED_IN);
+
+        int roomNumber = reservation.getRoom().getRoomNumber();
+        roomManager.updateRoomStatus(roomNumber, RoomStatus.OCCUPIED);
+        return true;
+
+
+    }
+
+    public Payment checkOut(int reservationId, double amount, PaymentMethod method){
+        Optional<Reservation> resOpt = reservationManager.findReservation(reservationId);
+
+        if(resOpt.isEmpty()){
+            return null;
+        }
+        Reservation reservation = resOpt.get();
+
+        Payment payment = paymentManager.createPayment(reservationId, amount, method);
+        paymentManager.
+
+        
+
+    }
 
 }
